@@ -1,0 +1,6 @@
+student_id,subject,date,status,faculty_id,department,section,start_time,end_time
+21WU0101,IoT,2026-02-09,P,F44,CSE,A,09:00,09:50
+21WU-0102,IoT,2026-02-09,P,F44,CSE,A,09:00,09:50
+CSE_0103,IoT,2026-02-09,A,F44,CSE,A,09:00,09:50
+CSE0104,IoT,2026-02-09,P,F44,CSE,A,09:00,09:50
+A-0105,IoT,2026-02-09,P,F44,CSE,A,09:00,09:50

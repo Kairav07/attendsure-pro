@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AttendSure Pro — Single Day Audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Subtle background grid */
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 bg-grid">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/40 px-3 py-1 text-xs text-slate-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Professional single-day audit (no biometrics, no surveillance)
+        </div>
+        <h1 class="mt-4 text-3xl md:text-4xl font-semibold tracking-tight">
+          AttendSure <span class="text-emerald-300">Pro</span>
+        </h1>
+        <p class="mt-2 text-slate-300 max-w-2xl">
+          Upload attendance CSV → pick one date → get an audit-grade risk report:
+          class outliers, faculty anomalies, and optional timetable overlap violations.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <p class="text-sm text-slate-300">CSV must include:</p>
+        <div class="mt-2 flex flex-wrap gap-2 text-xs">
+          <span class="px-2 py-1 rounded-lg bg-slate-800/60">student_id</span>
+          <span class="px-2 py-1 rounded-lg bg-slate-800/60">subject</span>
+          <span class="px-2 py-1 rounded-lg bg-slate-800/60">date</span>
+          <span class="px-2 py-1 rounded-lg bg-slate-800/60">status</span>
+        </div>
+        <p class="mt-3 text-xs text-slate-400">
+          Optional: <span class="text-slate-300">faculty_id, section, department, start_time, end_time</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Main card -->
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div class="lg:col-span-3 rounded-3xl border border-slate-800 bg-slate-900/40 p-6">
+        <h2 class="text-xl font-semibold">Run a single-day audit</h2>
+        <p class="mt-2 text-slate-300 text-sm">
+          Choose a date that exists in your file (format: YYYY-MM-DD).
+        </p>
+
+        <form action="/analyze" method="post" enctype="multipart/form-data" class="mt-6 space-y-4">
+          <div>
+            <label class="text-sm text-slate-300">Attendance CSV</label>
+            <input name="file" type="file" accept=".csv" required
+              class="mt-2 block w-full rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-200
+                     file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-500/20 file:px-4 file:py-2 file:text-emerald-200
+                     hover:file:bg-emerald-500/30" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm text-slate-300">Audit Date</label>
+              <input name="audit_date" type="date" required
+                class="mt-2 w-full rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-200" />
+              <p class="mt-1 text-xs text-slate-400">Tip: If your CSV date is text like 02/01/2026, convert it to YYYY-MM-DD.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+              <p class="text-sm text-slate-200 font-medium">What you’ll get</p>
+              <ul class="mt-2 text-sm text-slate-300 space-y-1">
+                <li>• Overall day risk score (0–100)</li>
+                <li>• Class outliers vs same-day baseline</li>
+                <li>• Faculty within-day deviations</li>
+                <li>• Optional timetable overlap violations</li>
+              </ul>
+            </div>
+          </div>
+
+          <button
+            class="w-full rounded-2xl bg-emerald-500/20 border border-emerald-500/30 px-5 py-3 font-semibold text-emerald-200
+                   hover:bg-emerald-500/25 hover:border-emerald-500/40 transition">
+            Analyze Day
+          </button>
+        </form>
+      </div>
+
+      <!-- Right panel: sample CSV -->
+      <div class="lg:col-span-2 rounded-3xl border border-slate-800 bg-slate-900/40 p-6">
+        <h3 class="text-lg font-semibold">Sample CSV</h3>
+        <p class="mt-2 text-sm text-slate-300">
+          Minimal required format:
+        </p>
+
+        <pre class="mt-4 text-xs overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/70 p-4 text-slate-200">
+student_id,subject,date,status,faculty_id,department,section,start_time,end_time
+101,Math,2026-02-01,P,F01,CSE,A,09:00,09:50
+102,Math,2026-02-01,A,F01,CSE,A,09:00,09:50
+101,Physics,2026-02-01,P,F07,CSE,A,09:30,10:20
+        </pre>
+
+        <div class="mt-4 rounded-2xl bg-slate-950/40 border border-slate-800 p-4">
+          <p class="text-sm text-slate-200 font-medium">Status values accepted</p>
+          <p class="mt-2 text-sm text-slate-300">
+            P/A, Present/Absent, Yes/No, 1/0
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-10 text-xs text-slate-500">
+      Built for audits: scores indicate <span class="text-slate-300">risk</span>, not accusations.
+    </footer>
+  </div>
+</body>
+</html>
+

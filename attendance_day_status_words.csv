@@ -1,0 +1,7 @@
+student_id,subject,date,status,faculty_id,department,section,start_time,end_time
+CSE801,ML,2026-02-07,Present,F22,CSE,A,10:00,10:50
+CSE802,ML,2026-02-07,Present,F22,CSE,A,10:00,10:50
+CSE803,ML,2026-02-07,Absent,F22,CSE,A,10:00,10:50
+CSE804,ML,2026-02-07,Yes,F22,CSE,A,10:00,10:50
+CSE805,ML,2026-02-07,No,F22,CSE,A,10:00,10:50
+CSE806,ML,2026-02-07,Present,F22,CSE,A,10:00,10:50
